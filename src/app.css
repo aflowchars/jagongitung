@@ -1,0 +1,222 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/baloo-2';
+
+@theme {
+	--font-sans: 'Baloo 2 Variable', 'Comic Sans MS', ui-rounded, system-ui, sans-serif;
+	--font-kapur: 'Baloo 2 Variable', ui-rounded, system-ui, sans-serif;
+
+	--color-papan: #234d3c;
+	--color-papan-tua: #173528;
+	--color-kapur: #f7f3e3;
+	--color-kayu: #a8693a;
+	--color-kayu-tua: #7a4a26;
+	--color-kertas: #fffaf0;
+	--color-garis: #bcd4f2;
+	--color-pensil: #f9c74f;
+	--color-pensil-tua: #e9a800;
+	--color-apel: #e63946;
+	--color-langit: #4cc9f0;
+	--color-tinta: #1d3557;
+	--color-daun: #52b788;
+	--color-daun-tua: #2d8a5f;
+	--color-ungu: #7b5ea7;
+	--color-oranye: #f3722c;
+
+	/* Warna blok nilai tempat */
+	--color-ratusan: #ef476f;
+	--color-puluhan: #118ab2;
+	--color-satuan: #f4a261;
+
+	--animate-goyang: goyang 0.45s ease-in-out;
+	--animate-melompat: melompat 0.6s ease-in-out infinite;
+	--animate-berkedip: berkedip 1.2s ease-in-out infinite;
+	--animate-muncul: muncul 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+	@keyframes goyang {
+		0%,
+		100% {
+			transform: translateX(0);
+		}
+		20% {
+			transform: translateX(-8px);
+		}
+		40% {
+			transform: translateX(8px);
+		}
+		60% {
+			transform: translateX(-5px);
+		}
+		80% {
+			transform: translateX(5px);
+		}
+	}
+	@keyframes melompat {
+		0%,
+		100% {
+			transform: translateY(0);
+		}
+		50% {
+			transform: translateY(-6px);
+		}
+	}
+	@keyframes berkedip {
+		0%,
+		100% {
+			opacity: 1;
+		}
+		50% {
+			opacity: 0.45;
+		}
+	}
+	@keyframes muncul {
+		from {
+			transform: scale(0.4);
+			opacity: 0;
+		}
+		to {
+			transform: scale(1);
+			opacity: 1;
+		}
+	}
+}
+
+@layer base {
+	html,
+	body {
+		@apply min-h-full bg-kertas text-tinta antialiased;
+		font-family: var(--font-sans);
+		-webkit-tap-highlight-color: transparent;
+	}
+	button {
+		cursor: pointer;
+	}
+	button:disabled {
+		cursor: not-allowed;
+	}
+	input[type='number']::-webkit-inner-spin-button,
+	input[type='number']::-webkit-outer-spin-button {
+		-webkit-appearance: none;
+		margin: 0;
+	}
+	input[type='number'] {
+		-moz-appearance: textfield;
+		appearance: textfield;
+	}
+	:focus-visible {
+		outline: 3px solid var(--color-langit);
+		outline-offset: 2px;
+	}
+}
+
+@layer components {
+	/* Kertas buku tulis bergaris */
+	.kertas-buku {
+		background-color: var(--color-kertas);
+		background-image:
+			linear-gradient(90deg, transparent 38px, #f4a3a8 38px, #f4a3a8 40px, transparent 40px),
+			repeating-linear-gradient(180deg, transparent 0 31px, var(--color-garis) 31px 32px);
+	}
+	/* Papan tulis hijau */
+	.papan-tulis {
+		background-color: var(--color-papan);
+		background-image:
+			radial-gradient(circle at 20% 30%, rgb(255 255 255 / 0.05), transparent 40%),
+			radial-gradient(circle at 80% 70%, rgb(255 255 255 / 0.04), transparent 45%);
+		border: 10px solid var(--color-kayu);
+		box-shadow:
+			inset 0 0 30px rgb(0 0 0 / 0.35),
+			0 6px 0 var(--color-kayu-tua);
+		color: var(--color-kapur);
+	}
+	.tulisan-kapur {
+		color: var(--color-kapur);
+		text-shadow: 0 0 2px rgb(255 255 255 / 0.35);
+	}
+	/* Zona jatuhan drag-and-drop */
+	.zona-jatuh {
+		transition:
+			box-shadow 0.15s,
+			transform 0.15s,
+			background-color 0.15s;
+	}
+	.zona-jatuh[data-over='true'] {
+		box-shadow:
+			0 0 0 4px var(--color-pensil),
+			0 0 18px var(--color-pensil);
+		transform: scale(1.02);
+	}
+	.bisa-diseret {
+		touch-action: none;
+		user-select: none;
+		-webkit-user-select: none;
+		cursor: grab;
+	}
+	.bisa-diseret:active {
+		cursor: grabbing;
+	}
+}
+
+
+/* ---------- Utilitas kustom (bisa dipakai dengan @apply & varian) ---------- */
+@utility kartu {
+	@apply rounded-3xl border-4 border-tinta/10 bg-white shadow-[0_6px_0_rgb(29_53_87/0.12)];
+}
+@utility tombol {
+	@apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-2.5 text-lg font-bold transition select-none active:translate-y-0.5 disabled:opacity-50 disabled:active:translate-y-0;
+}
+@utility tombol-utama {
+	@apply tombol bg-pensil text-tinta shadow-[0_5px_0_var(--color-pensil-tua)] hover:brightness-105 active:shadow-[0_2px_0_var(--color-pensil-tua)];
+}
+@utility tombol-hijau {
+	@apply tombol bg-daun text-white shadow-[0_5px_0_var(--color-daun-tua)] hover:brightness-105 active:shadow-[0_2px_0_var(--color-daun-tua)];
+}
+@utility tombol-biru {
+	@apply tombol bg-langit text-tinta shadow-[0_5px_0_#2a9cc2] hover:brightness-105 active:shadow-[0_2px_0_#2a9cc2];
+}
+@utility tombol-putih {
+	@apply tombol border-2 border-tinta/15 bg-white text-tinta shadow-[0_4px_0_rgb(29_53_87/0.15)] hover:bg-kertas;
+}
+@utility tombol-merah {
+	@apply tombol bg-apel text-white shadow-[0_5px_0_#a4161a] hover:brightness-105;
+}
+@utility kotak-angka {
+	@apply h-14 w-12 rounded-xl border-4 border-tinta/20 bg-white text-center text-3xl font-extrabold text-tinta outline-none focus:border-langit sm:h-16 sm:w-14;
+}
+@utility label-kecil {
+	@apply text-sm font-bold tracking-wide text-tinta/60 uppercase;
+}
+
+/* Bayangan benda saat diseret */
+.dnd-ghost {
+	position: fixed;
+	pointer-events: none;
+	z-index: 9999;
+	opacity: 0.92;
+	transform: scale(1.12) rotate(-3deg);
+	filter: drop-shadow(0 10px 12px rgb(0 0 0 / 0.25));
+	transition: transform 0.1s;
+}
+body.sedang-menyeret {
+	cursor: grabbing;
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+@media print {
+	.tidak-dicetak {
+		display: none !important;
+	}
+	body {
+		background: white;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
